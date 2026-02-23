@@ -1,0 +1,80 @@
+classDiagram
+
+class ProgramaCurricular {
+  + codigo_programa
+  + nombre_programa
+  + facultad_programa
+  + calcular_promedio_general()
+  + agregar_asignatura()
+  + cancelar_asignatura()
+  + listar_estudiantes()
+}
+
+class Estudiante {
+  + nombre
+  + cedula
+  + correo_institucional
+  + estado
+  + matricular_grupo()
+  + cancelar_matricula()
+  + aplazar_semestre()
+  + consultar_historial()
+}
+
+class Asignatura {
+  + codigo_asignatura
+  + nombre
+  + creditos
+  + horario
+  + agregar_estudiante()
+  + ver_cupos()
+  + consultar_grupos()
+}
+
+class Grupo {
+  + numero_grupo
+  + cupo_maximo
+  + horario
+  + asignarProfesor()
+  + asignarSalon()
+  + consultarDisponibilidad()
+}
+
+class MatriculaDeAsignatura {
+  + semestre
+  + fecha_inscripcion
+  + estado
+  + registrar_matricula()
+  + cancelar_matricula()
+}
+
+class Salon {
+  + numero_salon
+  + edificio
+  + capacidad_maxima
+  + consultar_disponibilidad()
+  + listar_profesores()
+  + solicitar_para_evento()
+}
+
+class Profesor {
+  + codigoProfesor
+  + nombre
+  + especialidad
+  + dictar_grupo()
+  + dar_notas()
+}
+
+
+ProgramaCurricular "1" *-- "1..*" Asignatura
+ProgramaCurricular "1" --> "0..*" Estudiante
+Asignatura "1" *-- "1..*" Grupo
+
+Estudiante "1" --> "0..*" MatriculaDeAsignatura
+Grupo "1" --> "0..*" MatriculaDeAsignatura
+
+Profesor "1" --> "0..*" Grupo
+Salon "0..*" --> "1" Grupo
+
+
+

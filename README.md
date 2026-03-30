@@ -51,9 +51,9 @@ class Grupo {
   + numero_grupo
   + cupo_maximo
   + horario
-  + asignarProfesor()
-  + asignarSalon()
-  + consultarDisponibilidad()
+  + asignar_profesor()
+  + asignar_salon()
+  + consultar_disponibilidad()
 }
 
 class MatriculaDeAsignatura {
